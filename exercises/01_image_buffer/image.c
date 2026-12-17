@@ -24,11 +24,17 @@ status_t image_in_bounds(int x, int y) {
 }
 
 status_t image_index(int x, int y, size_t *index) {
-  /* TODO: implement image_index (see image.h) */
-  (void)x;
-  (void)y;
-  (void)index;
-  return ST_TODO;
+  if (index == NULL) {
+    return ST_ERR_ARG;
+  }
+
+  if ((image_in_bounds(x, y) == ST_OK)) {
+    *index = (y * CANVAS_W) + x;
+  } else {
+    return ST_ERR_RANGE;
+  }
+
+  return ST_OK;
 }
 
 status_t image_set(canvas_t *c, int x, int y, uint8_t v) {
