@@ -38,19 +38,41 @@ status_t image_index(int x, int y, size_t *index) {
 }
 
 status_t image_set(canvas_t *c, int x, int y, uint8_t v) {
-  /* TODO: implement image_set (see image.h) */
-  (void)c;
-  (void)x;
-  (void)y;
-  (void)v;
-  return ST_TODO;
+
+  if (c == NULL) {
+    return ST_ERR_ARG;
+  }
+
+  status_t status = image_in_bounds(x, y);
+  if (status != ST_OK) {
+    return status;
+  }
+
+  size_t index = 0;
+
+  status = image_index(x, y, &index);
+  if (status != ST_OK) {
+    return status;
+  }
+
+  c->px[index] = v;
+  return ST_OK;
 }
 
 status_t image_get(const canvas_t *c, int x, int y, uint8_t *v) {
-  /* TODO: implement image_get (see image.h) */
-  (void)c;
-  (void)x;
-  (void)y;
-  (void)v;
-  return ST_TODO;
+  if (c == NULL) {
+    return ST_ERR_ARG;
+  }
+  if (v == NULL) {
+    return ST_ERR_ARG;
+  }
+
+  size_t index = 0;
+  status_t status = image_index(x, y, &index);
+  if (status != ST_OK) {
+    return status;
+  }
+
+  *v = c->px[index];
+  return ST_OK;
 }
