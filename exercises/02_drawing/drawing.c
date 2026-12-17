@@ -1,6 +1,7 @@
 /* EXERCISE 02_drawing — write your code here.
  * Contract: drawing.h. Lessons and hints: README.md in this folder. */
 #include "drawing.h"
+#include "image.h"
 
 status_t coord_to_canvas(uint8_t v, int *out) {
   if (out == NULL) {
@@ -12,11 +13,31 @@ status_t coord_to_canvas(uint8_t v, int *out) {
 }
 
 status_t draw_dot(canvas_t *c, int x, int y) {
-  /* TODO: implement draw_dot (see drawing.h) */
-  (void)c;
-  (void)x;
-  (void)y;
-  return ST_TODO;
+  if (c == NULL) {
+    return ST_ERR_ARG;
+  }
+
+  if (x < 0 || x >= 64 || y < 0 || y >= 64) {
+    return ST_ERR_RANGE;
+  }
+
+  for (int dy = -1; dy <= 1; dy++) {
+    for (int dx = -1; dx <= 1; dx++) {
+      int py = dy + y;
+      int px = dx + x;
+
+      size_t index = 0;
+      status_t status = image_index(px, py, &index);
+
+      if (status != ST_OK) {
+        continue;
+      }
+
+      c->px[index] = 255;
+    }
+  }
+
+  return ST_OK;
 }
 
 status_t draw_line(canvas_t *c, int x0, int y0, int x1, int y1) {

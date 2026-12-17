@@ -1,8 +1,11 @@
 #ifndef DRAWING_H
 #define DRAWING_H
-#include <stdbool.h>
 #include "image.h"
-typedef struct { int last_x, last_y; bool pen_down; } pen_t;
+#include <stdbool.h>
+typedef struct {
+  int last_x, last_y;
+  bool pen_down;
+} pen_t;
 
 /* 0..255 -> 0..63, rounded to nearest: 0->0, 255->63 */
 status_t coord_to_canvas(uint8_t v, int *out);
