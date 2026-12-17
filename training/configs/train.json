@@ -1,0 +1,9 @@
+{
+  "channels": [8, 16, 32],
+  "hidden": 128,
+  "epochs": 30,
+  "batch": 64,
+  "lr": 0.002,
+  "seed": 1,
+  "augment": 5
+}

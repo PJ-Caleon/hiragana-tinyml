@@ -1,0 +1,232 @@
+[
+{
+"id": 0,
+"kana": "あ",
+"romaji": "a"
+},
+{
+"id": 1,
+"kana": "い",
+"romaji": "i"
+},
+{
+"id": 2,
+"kana": "う",
+"romaji": "u"
+},
+{
+"id": 3,
+"kana": "え",
+"romaji": "e"
+},
+{
+"id": 4,
+"kana": "お",
+"romaji": "o"
+},
+{
+"id": 5,
+"kana": "か",
+"romaji": "ka"
+},
+{
+"id": 6,
+"kana": "き",
+"romaji": "ki"
+},
+{
+"id": 7,
+"kana": "く",
+"romaji": "ku"
+},
+{
+"id": 8,
+"kana": "け",
+"romaji": "ke"
+},
+{
+"id": 9,
+"kana": "こ",
+"romaji": "ko"
+},
+{
+"id": 10,
+"kana": "さ",
+"romaji": "sa"
+},
+{
+"id": 11,
+"kana": "し",
+"romaji": "shi"
+},
+{
+"id": 12,
+"kana": "す",
+"romaji": "su"
+},
+{
+"id": 13,
+"kana": "せ",
+"romaji": "se"
+},
+{
+"id": 14,
+"kana": "そ",
+"romaji": "so"
+},
+{
+"id": 15,
+"kana": "た",
+"romaji": "ta"
+},
+{
+"id": 16,
+"kana": "ち",
+"romaji": "chi"
+},
+{
+"id": 17,
+"kana": "つ",
+"romaji": "tsu"
+},
+{
+"id": 18,
+"kana": "て",
+"romaji": "te"
+},
+{
+"id": 19,
+"kana": "と",
+"romaji": "to"
+},
+{
+"id": 20,
+"kana": "な",
+"romaji": "na"
+},
+{
+"id": 21,
+"kana": "に",
+"romaji": "ni"
+},
+{
+"id": 22,
+"kana": "ぬ",
+"romaji": "nu"
+},
+{
+"id": 23,
+"kana": "ね",
+"romaji": "ne"
+},
+{
+"id": 24,
+"kana": "の",
+"romaji": "no"
+},
+{
+"id": 25,
+"kana": "は",
+"romaji": "ha"
+},
+{
+"id": 26,
+"kana": "ひ",
+"romaji": "hi"
+},
+{
+"id": 27,
+"kana": "ふ",
+"romaji": "fu"
+},
+{
+"id": 28,
+"kana": "へ",
+"romaji": "he"
+},
+{
+"id": 29,
+"kana": "ほ",
+"romaji": "ho"
+},
+{
+"id": 30,
+"kana": "ま",
+"romaji": "ma"
+},
+{
+"id": 31,
+"kana": "み",
+"romaji": "mi"
+},
+{
+"id": 32,
+"kana": "む",
+"romaji": "mu"
+},
+{
+"id": 33,
+"kana": "め",
+"romaji": "me"
+},
+{
+"id": 34,
+"kana": "も",
+"romaji": "mo"
+},
+{
+"id": 35,
+"kana": "や",
+"romaji": "ya"
+},
+{
+"id": 36,
+"kana": "ゆ",
+"romaji": "yu"
+},
+{
+"id": 37,
+"kana": "よ",
+"romaji": "yo"
+},
+{
+"id": 38,
+"kana": "ら",
+"romaji": "ra"
+},
+{
+"id": 39,
+"kana": "り",
+"romaji": "ri"
+},
+{
+"id": 40,
+"kana": "る",
+"romaji": "ru"
+},
+{
+"id": 41,
+"kana": "れ",
+"romaji": "re"
+},
+{
+"id": 42,
+"kana": "ろ",
+"romaji": "ro"
+},
+{
+"id": 43,
+"kana": "わ",
+"romaji": "wa"
+},
+{
+"id": 44,
+"kana": "を",
+"romaji": "wo"
+},
+{
+"id": 45,
+"kana": "ん",
+"romaji": "n"
+}
+]

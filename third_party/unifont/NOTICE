@@ -1,0 +1,5 @@
+firmware/src/font_data.c contains glyphs rendered from GNU Unifont
+(https://unifoundry.com/unifont/). Unifont is dual-licensed: SIL Open Font
+License 1.1 (https://openfontlicense.org) or GNU GPL v2+ with the GNU font
+embedding exception. The glyphs here are redistributed under the OFL 1.1.
+Full copyright notice: see COPYRIGHT in this folder.

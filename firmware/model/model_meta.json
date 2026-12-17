@@ -1,0 +1,105 @@
+{
+ "placeholder": true,
+ "weight_bytes": 49504,
+ "logit_scale": 1.0,
+ "layers": [
+  {
+   "type": "NN_CONV3_RELU_POOL2",
+   "in": [
+    28,
+    28,
+    1
+   ],
+   "out": 8,
+   "mult_q24": 0
+  },
+  {
+   "type": "NN_CONV3_RELU_POOL2",
+   "in": [
+    14,
+    14,
+    8
+   ],
+   "out": 16,
+   "mult_q24": 0
+  },
+  {
+   "type": "NN_CONV3_RELU_POOL2",
+   "in": [
+    7,
+    7,
+    16
+   ],
+   "out": 32,
+   "mult_q24": 0
+  },
+  {
+   "type": "NN_DENSE_RELU",
+   "in": [
+    1,
+    1,
+    288
+   ],
+   "out": 128,
+   "mult_q24": 0
+  },
+  {
+   "type": "NN_DENSE_LOGITS",
+   "in": [
+    1,
+    1,
+    128
+   ],
+   "out": 46,
+   "mult_q24": 0
+  }
+ ],
+ "classes": [
+  "a",
+  "i",
+  "u",
+  "e",
+  "o",
+  "ka",
+  "ki",
+  "ku",
+  "ke",
+  "ko",
+  "sa",
+  "shi",
+  "su",
+  "se",
+  "so",
+  "ta",
+  "chi",
+  "tsu",
+  "te",
+  "to",
+  "na",
+  "ni",
+  "nu",
+  "ne",
+  "no",
+  "ha",
+  "hi",
+  "fu",
+  "he",
+  "ho",
+  "ma",
+  "mi",
+  "mu",
+  "me",
+  "mo",
+  "ya",
+  "yu",
+  "yo",
+  "ra",
+  "ri",
+  "ru",
+  "re",
+  "ro",
+  "wa",
+  "wo",
+  "n"
+ ]
+}
