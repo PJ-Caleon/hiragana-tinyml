@@ -1,7 +1,8 @@
 /* EXERCISE 02_drawing — write your code here.
  * Contract: drawing.h. Lessons and hints: README.md in this folder. */
-#include "drawing.h"
 #include "image.h"
+#include <stdlib.h>#include "drawing.h"
+#include <stdlib.h>
 
 status_t coord_to_canvas(uint8_t v, int *out) {
   if (out == NULL) {
@@ -41,13 +42,42 @@ status_t draw_dot(canvas_t *c, int x, int y) {
 }
 
 status_t draw_line(canvas_t *c, int x0, int y0, int x1, int y1) {
-  /* TODO: implement draw_line (see drawing.h) */
-  (void)c;
-  (void)x0;
-  (void)y0;
-  (void)x1;
-  (void)y1;
-  return ST_TODO;
+  if (c == NULL) {
+    return ST_ERR_ARG;
+  }
+
+  int dx = abs(x1 - x0);
+  int dy = abs(y1 - y0);
+
+  int sx = (x0 < x1) ? 1 : -1;
+  int sy = (y0 < y1) ? 1 : -1;
+
+  int err = dx - dy;
+
+  while (1) {
+    status_t status = draw_dot(c, x0, y0);
+    if (status != ST_OK) {
+      return status;
+    }
+
+    if (x0 == x1 && y0 == y1) {
+      break;
+    }
+
+    int e2 = 2 * err;
+
+    if (e2 > -dy) {
+      err -= dy;
+      x0 += sx;
+    }
+
+    if (e2 < dx) {
+      err += dx;
+      y0 += sy;
+    }
+  }
+
+  return ST_OK;
 }
 
 status_t drawing_reset(canvas_t *c, pen_t *pen) {
