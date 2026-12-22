@@ -1,7 +1,7 @@
 {
- "placeholder": true,
+ "placeholder": false,
  "weight_bytes": 49504,
- "logit_scale": 1.0,
+ "logit_scale": 0.0011721588348035507,
  "layers": [
   {
    "type": "NN_CONV3_RELU_POOL2",
@@ -11,7 +11,7 @@
     1
    ],
    "out": 8,
-   "mult_q24": 0
+   "mult_q24": 50845
   },
   {
    "type": "NN_CONV3_RELU_POOL2",
@@ -21,7 +21,7 @@
     8
    ],
    "out": 16,
-   "mult_q24": 0
+   "mult_q24": 47354
   },
   {
    "type": "NN_CONV3_RELU_POOL2",
@@ -31,7 +31,7 @@
     16
    ],
    "out": 32,
-   "mult_q24": 0
+   "mult_q24": 41030
   },
   {
    "type": "NN_DENSE_RELU",
@@ -41,7 +41,7 @@
     288
    ],
    "out": 128,
-   "mult_q24": 0
+   "mult_q24": 20735
   },
   {
    "type": "NN_DENSE_LOGITS",

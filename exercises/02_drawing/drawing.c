@@ -1,7 +1,7 @@
-/* EXERCISE 02_drawing — write your code here.
+/* EXERCISE 02_drawing — implementation.
  * Contract: drawing.h. Lessons and hints: README.md in this folder. */
+#include "drawing.h"
 #include "image.h"
-#include <stdlib.h>#include "drawing.h"
 #include <stdlib.h>
 
 status_t coord_to_canvas(uint8_t v, int *out) {
@@ -81,19 +81,39 @@ status_t draw_line(canvas_t *c, int x0, int y0, int x1, int y1) {
 }
 
 status_t drawing_reset(canvas_t *c, pen_t *pen) {
-  /* TODO: implement drawing_reset (see drawing.h) */
-  (void)c;
-  (void)pen;
-  return ST_TODO;
+  if (c == NULL || pen == NULL) {
+    return ST_ERR_ARG;
+  }
+  *pen = (pen_t){0};
+  return image_clear(c);
 }
 
 status_t drawing_add_points(canvas_t *c, pen_t *pen, const uint8_t *xy,
                             size_t n_points, bool new_stroke) {
-  /* TODO: implement drawing_add_points (see drawing.h) */
-  (void)c;
-  (void)pen;
-  (void)xy;
-  (void)n_points;
-  (void)new_stroke;
-  return ST_TODO;
+  if (c == NULL || pen == NULL || xy == NULL) {
+    return ST_ERR_ARG;
+  }
+  if (n_points == 0) {
+    return ST_ERR_EMPTY;
+  }
+  if (new_stroke) {
+    pen->pen_down = false;
+  }
+
+  for (size_t i = 0; i < n_points; i++) {
+    int x = 0, y = 0;
+    (void)coord_to_canvas(xy[2 * i], &x);
+    (void)coord_to_canvas(xy[2 * i + 1], &y);
+
+    status_t status = pen->pen_down
+                          ? draw_line(c, pen->last_x, pen->last_y, x, y)
+                          : draw_dot(c, x, y);
+    if (status != ST_OK) {
+      return status;
+    }
+    pen->last_x = x;
+    pen->last_y = y;
+    pen->pen_down = true;
+  }
+  return ST_OK;
 }
